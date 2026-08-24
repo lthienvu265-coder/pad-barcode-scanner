@@ -11,9 +11,7 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <!-- Background Glows -->
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
+
 
   <div class="app-container">
     <!-- Header -->
@@ -262,8 +260,14 @@
     </main>
   </div>
 
-  <!-- Toast Notification System -->
-  <div class="toast-container" id="toast-container"></div>
+  <!-- Log Console Panel -->
+  <section class="log-panel glass-card">
+    <div class="panel-header">
+      <h2>System Logs</h2>
+      <button class="btn-text-only" id="btn-clear-logs">Clear Logs</button>
+    </div>
+    <div id="log-console" class="log-console-content"></div>
+  </section>
 
   <!-- Core Javascript -->
   <script type="module" src="./main.js"></script>

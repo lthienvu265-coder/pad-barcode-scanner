@@ -50,11 +50,13 @@ let scanHistory = [];
 // Initialization
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+  console.log('Application started. Initializing ZXing Reader...');
   // Initialize ZXing Reader
   codeReader = new BrowserMultiFormatReader();
   
   // Load Scan History from LocalStorage
   loadHistory();
+  console.log('Local history loaded.');
   
   // Setup Event Listeners
   setupTabSystem();
@@ -62,6 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFileUploadSystem();
   setupUrlScanSystem();
   setupResultViewHelpers();
+  
+  // Setup Log Console Clear button
+  document.getElementById('btn-clear-logs').addEventListener('click', () => {
+    document.getElementById('log-console').innerHTML = '';
+  });
   
   // Update system status
   updateSystemStatus('System Ready', 'green');
@@ -926,32 +933,42 @@ function triggerHaptic() {
   }
 }
 
+function logToConsole(message, level = 'info') {
+  const consoleEl = document.getElementById('log-console');
+  if (!consoleEl) return;
+  const entry = document.createElement('div');
+  entry.className = `log-entry ${level}`;
+  const time = new Date().toISOString().split('T')[1].split('.')[0];
+  entry.innerHTML = `<span class="timestamp">[${time}]</span><span class="message">${escapeHtml(message)}</span>`;
+  consoleEl.appendChild(entry);
+  consoleEl.scrollTop = consoleEl.scrollHeight;
+}
+
+// Override console methods
+const originalLog = console.log;
+const originalWarn = console.warn;
+const originalError = console.error;
+const originalDebug = console.debug;
+
+console.log = function(...args) {
+  logToConsole(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), 'info');
+  originalLog.apply(console, args);
+};
+console.warn = function(...args) {
+  logToConsole(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), 'warn');
+  originalWarn.apply(console, args);
+};
+console.error = function(...args) {
+  logToConsole(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), 'error');
+  originalError.apply(console, args);
+};
+console.debug = function(...args) {
+  logToConsole(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '), 'info');
+  originalDebug.apply(console, args);
+};
+
 function showToast(message, type = 'info') {
-  const container = document.getElementById('toast-container');
-  const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
-  
-  // Icon based on type
-  let iconSvg = '';
-  if (type === 'success') {
-    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-  } else if (type === 'error') {
-    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
-  } else {
-    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
-  }
-  
-  toast.innerHTML = `
-    ${iconSvg}
-    <span>${escapeHtml(message)}</span>
-  `;
-  
-  container.appendChild(toast);
-  
-  // Auto remove after animation completes
-  setTimeout(() => {
-    toast.remove();
-  }, 3500);
+  logToConsole(message, type);
 }
 
 function updateSystemStatus(text, statusColor) {

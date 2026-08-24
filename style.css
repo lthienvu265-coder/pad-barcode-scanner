@@ -62,29 +62,7 @@ body {
   flex-direction: column;
 }
 
-/* Background Glow Effects */
-.bg-glow {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  filter: blur(120px);
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.45;
-}
 
-.bg-glow-1 {
-  background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
-  top: -150px;
-  left: -150px;
-}
-
-.bg-glow-2 {
-  background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
-  bottom: -150px;
-  right: -150px;
-}
 
 /* ==========================================================================
    App Container & Header
@@ -191,12 +169,10 @@ body {
 }
 
 .glass-card {
-  background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-premium);
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1259,3 +1235,33 @@ input[type="url"]:focus {
     gap: 12px;
   }
 }
+
+/* ==========================================================================
+   Log Console
+   ========================================================================== */
+.log-panel {
+  margin-top: 24px;
+}
+.log-console-content {
+  background: #000;
+  color: #0f0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 16px;
+  min-height: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border-top: 1px solid #334155;
+}
+.log-entry {
+  margin-bottom: 4px;
+}
+.log-entry .timestamp {
+  color: #64748b;
+  margin-right: 8px;
+}
+.log-entry.info { color: #0f0; }
+.log-entry.warn { color: #f59e0b; }
+.log-entry.error { color: #ef4444; }
